@@ -1,0 +1,15 @@
+#!/bin/bash
+
+script_path=${0%/*}
+source $(dirname $0)/twdh-include.sh
+cd $TWDH_SRC;
+
+for i in `find * -maxdepth 0 -type d`; do
+  if [ -d ${i}/.git ]; then
+    cd $i; 
+    echo -e "\e[0m🔹${i} "; 
+    git fetch
+    cd - > /dev/null;
+  fi
+done
+cd - > /dev/null

@@ -1,0 +1,34 @@
+#!/bin/bash
+
+script_path=${0%/*}
+source $(dirname $0)/twdh-include.sh
+cd $TWDH_SRC;
+
+for i in `find * -maxdepth 0 -type d`; do
+  if [ -d ${i}/.git ]; then
+    cd $i; 
+    export dirty=`git status -s`
+    
+    export branch=`git branch --show-current`
+    if [[ "$dirty" != '' ]]; then 
+      echo -ne "\e[0m🔺${i} "; 
+      echo -e "\e[31m(${branch})"; 
+      git status -s
+    else
+      echo -ne "\e[0m🔹${i} "; 
+      echo -e "\e[34m(${branch})"; 
+    fi
+    export aheadbehind=`git status -sb | grep \#\#`
+
+    if [[ "$aheadbehind" == *"ahead"* || "$aheadbehind" == *"behind"* ]]; then
+      echo -ne "  \e[0m‼️ "; 
+      echo -e "\e[31m(${aheadbehind})"; 
+    fi
+
+    cd - > /dev/null;
+  else
+    echo -ne "\e[0m🔸${i} "; 
+    echo -e "\e[33m(not a repo)"; 
+  fi
+done
+cd - > /dev/null
