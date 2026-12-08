@@ -13,3 +13,5 @@ docker/.tmp/*
 **/*build.log
 
 **/ssl/*.key
+
+.Notes.md
