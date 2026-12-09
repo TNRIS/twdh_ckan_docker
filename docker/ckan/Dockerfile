@@ -133,7 +133,36 @@ ENV CKAN__DEFAULT_VIEWS="image_view \
 
 # envvars must be last!
 ENV CKAN__PLUGINS="\
-  envvars \
+    stats \
+    twdh_theme \
+    twdh_schema \
+    scheming_datasets \
+    scheming_organizations \
+    check_link \
+    twdh_reports \
+    better_stats \
+    collection \
+    activity \
+    security \
+    report \
+    text_view \
+    spatial_metadata \
+    spatial_query \
+    datastore \
+    contact \
+    pages \
+    resource_proxy \
+    geo_view \
+    geojson_view \
+    wmts_view \
+    shp_view \
+    datatablesview_plus \
+    datapusher_plus \
+    openapi_viewer \
+    s3filestore \
+    googleanalytics \
+    ags_fs_view \
+    envvars \
 "
 
 # s3filestore env variables
@@ -223,6 +252,7 @@ RUN pip install uwsgitop
 # install minification tools
 RUN pip install rjsmin
 RUN pip install cssmin
+RUN pip install rcssmin
 
 # Create a local user and group to run the app
 RUN groupadd -g 92 ckan && \
